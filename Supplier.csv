@@ -1,0 +1,11 @@
+SupplierID,Supplier_Name,Address,Email,Contact
+1,MediSupply Ltd,"123 George St, Sydney",contact@medisupply.com,0412000111
+2,HealthPlus Pty,"456 Collins St, Melbourne",sales@healthplus.com,0412000222
+3,PharmaDirect,"789 Queen St, Brisbane",info@pharmadirect.com,0412000333
+4,CareFirst,"15 Mitchell St, Darwin",support@carefirst.com,0412000444
+5,Wellness Supplies,"22 King St, Perth",contact@wellness.com,0412000555
+6,Global Pharma,"30 Rundle St, Adelaide",sales@globalpharma.com,0412000666
+7,MediTrade,"45 Murray St, Hobart",info@meditrade.com,0412000777
+8,Lifeline Distributors,"78 Smith St, Gold Coast",orders@lifeline.com,0412000888
+9,BioCare Supplies,"89 Abbott St, Cairns",biocare@supplies.com,0412000999
+10,HealthLink,"99 City Rd, Canberra",admin@healthlink.com,0412001000

@@ -1,0 +1,229 @@
+Author: Lihini Jinanjalie (S386228)
+Project: PRT563 – Advanced Data Management (Group Danala 13)
+Purpose: Cypher queries for healthcare supply chain (TSS Australia)
+--------------------------------------------------------------------------------------------
+Constraints
+--------------------------------------------------------------------------------------------
+// Supplier
+CREATE CONSTRAINT supplier_id IF NOT EXISTS
+FOR (s:Supplier) REQUIRE s.SupplierID IS UNIQUE;
+
+// Contract
+CREATE CONSTRAINT contract_id IF NOT EXISTS
+FOR (c:Contract) REQUIRE c.SupplierID IS UNIQUE;
+
+// Employee
+CREATE CONSTRAINT employee_id IF NOT EXISTS
+FOR (e:Employee) REQUIRE e.EmployeeID IS UNIQUE;
+
+// Healthcare Facility
+CREATE CONSTRAINT facility_id IF NOT EXISTS
+FOR (f:Healthcare_Facility) REQUIRE f.FacilityID IS UNIQUE;
+
+// Inventory
+CREATE CONSTRAINT inventory_id IF NOT EXISTS
+FOR (i:Inventory) REQUIRE i.Inventory_ID IS UNIQUE;
+
+// Invoice
+CREATE CONSTRAINT invoice_id IF NOT EXISTS
+FOR (inv:Invoice) REQUIRE inv.InvoiceID IS UNIQUE;
+
+// Logistic Provider
+CREATE CONSTRAINT provider_id IF NOT EXISTS
+FOR (s:Shipment) REQUIRE s.ShipmentID IS UNIQUE;
+
+----------------------------------------------------------------------------------------
+Importing relational data from .csv files into Neo4j database 
+----------------------------------------------------------------------------------------
+//Supplier CSV
+LOAD CSV WITH HEADERS FROM 'file:///Supplier.csv' AS row
+CREATE (:Supplier {
+    SupplierID: row.SupplierID,
+    Supplier_Name: row.Supplier_Name,
+    Address: row.Address,
+    Email: row.Email,
+    Contact: row.Contact
+});
+
+//Contract CSV 
+LOAD CSV WITH HEADERS FROM 'file:///Contract.csv' AS row
+CREATE (:Contract {
+    SupplierID: row.SupplierID,
+    Supplier_Name: row.Supplier_Name,
+    Address: row.Address,
+    Email: row.Email,
+    Contact: row.Contact
+});
+
+//Employee CSV
+LOAD CSV WITH HEADERS FROM 'file:///Employee.csv' AS row
+CREATE (:Employee {
+    EmployeeID: row.EmployeeID,
+    Employee_Name: row.Employee_Name,
+    Location: row.Location,
+    Role: row.Role,
+    Type_of_Tech: row.Type_of_Tech
+});
+
+//Healthcare_Facility CSV 
+LOAD CSV WITH HEADERS FROM 'file:///Healthcare_Facility.csv' AS row
+CREATE (:Healthcare_Facility {
+    FacilityID: row.FacilityID,
+    Facility_Name: row.Facility_Name,
+    Location: row.Location,
+    Type_of_Facility: row.Type_of_Facility
+});
+
+//Inventory CSV 
+LOAD CSV WITH HEADERS FROM 'file:///Inventory.csv' AS row
+CREATE (:Inventory {
+    Inventory_ID: row.Inventory_ID,
+    Stock_Quantity: toInteger(row.Stock_Quantity),
+    Reorder_Level: toInteger(row.Reorder_Level)
+});
+
+//Invoice CSV 
+LOAD CSV WITH HEADERS FROM 'file:///Invoice.csv' AS row
+CREATE (:Invoice {
+    InvoiceID: row.InvoiceID,
+    InvoiceDate: date(row.InvoiceDate),
+    Amount: toFloat(row.Amount),
+    Status: row.Status
+});
+
+//Logistic_Provider 
+LOAD CSV WITH HEADERS FROM 'file:///Logistic_Provider.csv' AS row
+CREATE (:Logistic_Provider {
+    ProviderID: row.ProviderID,
+    Provider_Name: row.Provider_Name,
+    Location: row.Location,
+    Phone_Number: row.Phone_Number,
+    Email: row.Email
+});
+
+//Medical_Product
+LOAD CSV WITH HEADERS FROM 'file:///Medical_Product.csv' AS row
+CREATE (:Medical_Product {
+    ProductID: row.ProductID,
+    Product_Name: row.Product_Name,
+    Category: row.Category,
+    Expiration_Date: date(row.Expiration_Date),
+    Unit_Price: toFloat(row.Unit_Price)
+});
+
+//Payment 
+LOAD CSV WITH HEADERS FROM 'file:///Payment.csv' AS row
+CREATE (:Payment {
+    Payment_ID: row.Payment_ID,
+    Payment_Date: date(row.Payment_Date),
+    Payment_Method: row.Payment_Method,
+    Amount: toFloat(row.Amount)
+});
+ 
+//Purchase_Order
+LOAD CSV WITH HEADERS FROM 'file:///Purchase_Order.csv' AS row
+CREATE (:Purchase_Order {
+Order_ID: row.Order_ID,
+Order_Date: date(row.Order_Date),
+Status: row.Status
+});
+
+//Requisition 
+LOAD CSV WITH HEADERS FROM 'file:///Requisition.csv' AS row
+CREATE (:Requisition {
+    RequisitionID: row.RequisitionID,
+    Requisition_Date: date(row.Requisition_Date),
+    Status: row.Status
+});
+ 
+//Return_Order
+LOAD CSV WITH HEADERS FROM 'file:///Return_Order.csv' AS row
+CREATE (:Return_Order {
+    ReturnID: row.ReturnID,
+    Reason: row.Reason,
+    Return_Date: date(row.Return_Date)
+});
+
+//Shipment 
+LOAD CSV WITH HEADERS FROM 'file:///Shipment.csv' AS row
+CREATE (:Shipment {
+    ShipmentID: row.ShipmentID,
+    Shipment_Date: date(row.Shipment_Date),
+    Tracking_Number: row.Tracking_Number
+});
+
+-----------------------------------------------------------------------------------------
+Creating Relationships
+-----------------------------------------------------------------------------------------
+// Invoice → Supplier
+LOAD CSV WITH HEADERS FROM 'file:///Invoice.csv' AS row
+MATCH (i:Invoice {InvoiceID: row.InvoiceID})
+MATCH (s:Supplier {SupplierID: row.SupplierID})
+MERGE (i)-[:ISSUED_BY]->(s);
+
+// Provider → Supplier
+LOAD CSV WITH HEADERS FROM 'file:///Logistic_Provider.csv' AS row
+MATCH (p:Logistic_Provider {ProviderID: row.ProviderID})
+MATCH (s:Supplier {SupplierID: row.SupplierID})
+MERGE (p)-[:PARTNERS_WITH]->(s);
+
+// Contract → Supplier
+LOAD CSV WITH HEADERS FROM 'file:///Contract.csv' AS row
+MATCH (c:Contract {SupplierID: row.SupplierID})
+MATCH (s:Supplier {SupplierID: row.SupplierID})
+MERGE (c)-[:SIGNED_WITH]->(s);
+
+// Contract → Facility
+LOAD CSV WITH HEADERS FROM 'file:///Contract.csv' AS row
+MATCH (c:Contract {SupplierID: row.SupplierID})
+MATCH (f:Healthcare_Facility {FacilityID: row.FacilityID})
+MERGE (c)-[:ASSOCIATED_WITH]->(f);
+
+// Order → Facility
+LOAD CSV WITH HEADERS FROM 'file:///Purchase_Order.csv' AS row
+MATCH (o:Purchase_Order {Order_ID: row.Order_ID})
+MATCH (f:Healthcare_Facility {FacilityID: row.FacilityID})
+MERGE (o)-[:PLACED_AT]->(f);
+
+// Shipment → Provider
+LOAD CSV WITH HEADERS FROM 'file:///Shipment.csv' AS row
+MATCH (s:Shipment {ShipmentID: row.ShipmentID})
+MATCH (p:Logistic_Provider {ProviderID: row.ProviderID})
+MERGE (s)-[:HANDED_BY]->(p);
+
+// Invoice → Order
+LOAD CSV WITH HEADERS FROM 'file:///Invoice.csv' AS row
+MATCH (i:Invoice {InvoiceID: row.InvoiceID})
+MATCH (o:Purchase_Order {Order_ID: row.OrderID})
+MERGE (i)-[:INCLUDED]->(o);
+
+// Shipment → Order
+LOAD CSV WITH HEADERS FROM 'file:///Shipment.csv' AS row
+MATCH (s:Shipment {ShipmentID: row.ShipmentID})
+MATCH (o:Purchase_Order {Order_ID: row.OrderID})
+MERGE (s)-[:SHIPMENT_FOR]->(o);
+
+// Inventory → Product
+LOAD CSV WITH HEADERS FROM 'file:///Inventory.csv' AS row
+MATCH (i:Inventory {Inventory_ID: row.Inventory_ID})
+MATCH (p:Medical_Product {ProductID: row.ProductID})
+MERGE (i)-[:STORES]->(p);
+
+// Inventory → Employee
+LOAD CSV WITH HEADERS FROM 'file:///Inventory.csv' AS row
+MATCH (i:Inventory {Inventory_ID: row.Inventory_ID})
+MATCH (e:Employee {EmployeeID: row.EmployeeID})
+MERGE (i)-[:MANAGED_BY]->(e);
+
+// Return → Product
+LOAD CSV WITH HEADERS FROM 'file:///Return_Order.csv' AS row
+MATCH (r:Return_Order {ReturnID: row.ReturnID})
+MATCH (p:Medical_Product {ProductID: row.ProductID})
+MERGE (r)-[:CONTAINED]->(p);
+
+// Return → Facility
+LOAD CSV WITH HEADERS FROM 'file:///Return_Order.csv' AS row
+MATCH (r:Return_Order {ReturnID: row.ReturnID})
+MATCH (f:Healthcare_Facility {FacilityID: row.FacilityID})
+MERGE (r)-[:RETURNED_FROM]->(f);
+

@@ -1,0 +1,11 @@
+ProviderID,Provider_Name,Location,Phone_Number,Email,SupplierID
+1,FastTrans,Sydney,612300100,info@fasttrans.com,1
+2,QuickLogistics,Melbourne,613400200,contact@quicklog.com,2
+3,MediCourier,Brisbane,617500300,support@medicourier.com,3
+4,HealthMove,Darwin,618600400,orders@healthmove.com,4
+5,SafeTrans,Perth,618700500,hello@safetrans.com,5
+6,GlobalFreight,Adelaide,618800600,sales@globalfreight.com,6
+7,AussieLogistics,Hobart,613900700,support@aussielog.com,7
+8,MediLink Transport,Gold Coast,617200800,team@medilink.com,8
+9,LifeCourier,Cairns,617300900,info@lifecourier.com,9
+10,HealthShip,Canberra,612400100,admin@healthship.com,10

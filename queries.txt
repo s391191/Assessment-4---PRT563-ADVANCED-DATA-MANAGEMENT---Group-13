@@ -1,0 +1,85 @@
+Author: Duong Quy Vu (S388965)
+Project: PRT563 – Advanced Data Management (Group Danala 13)
+Purpose: Cypher queries for healthcare supply chain (TSS Australia)
+----------------------------------------------------------
+Query 1 — Retrieve All Products Supplied by a Given Supplier
+MATCH (s:Supplier {SupplierID: '1'})-[:Supplier_Order]->(p:Product)
+RETURN s.Supplier_Name AS Supplier, collect(p.Product_Name) AS Products;
+MATCH (f:Facility)-[:REQUESTED_BY]->(p:Product)
+RETURN f.FacilityID, collect(p.ProductID) LIMIT 10;
+----------------------------------------------------------
+Query 2 — Count Number of Facilities Each Supplier Serves
+MATCH (s:Supplier)-[:Supplier_Order]->(:Product)<-[:REQUESTED_BY]-(f:Facility)
+RETURN s.Supplier_Name AS Supplier, count(DISTINCT f) AS Facility_Count
+ORDER BY Facility_Count DESC;
+----------------------------------------------------------
+Query 3 — Trace Delivery Path For an Order
+MATCH (s:Supplier)-[:Supplier_Order]->(:Product)<-[:CONTAINS]-(o:Order {Order_ID:'1'})
+MATCH (o)<-[:DELIVERS]-(sh:Shipment)
+MATCH (o)-[:ORDERED_BY]->(f:Facility)
+RETURN o.Order_ID AS Order_ID,
+s.Supplier_Name AS Supplier,
+f.Facility_Name AS Facility,
+sh.Shipment_Date AS Shipment_Date,
+sh.Tracking_Number AS Tracking,
+sh.Status AS Shipment_Status;
+----------------------------------------------------------
+Query 4 — Identify Low Inventory Products
+MATCH (i:Inventory)-[:IN_STOCK]->(p:Product)
+WHERE i.Stock_Quantity < 250
+RETURN p.ProductID, p.Product_Name, i.Inventory_ID, i.Stock_Quantity
+ORDER BY i.Stock_Quantity ASC;
+Centrality Algorithms
+1.	Project the Graph into GDS
+CALL gds.graph.project(
+  'supplyChainGraph',
+  ['Supplier','Product','Order','Facility'],
+  {
+    SUPPLIES: { type: 'SUPPLIES', orientation: 'UNDIRECTED' },
+    CONTAINS: { type: 'CONTAINS', orientation: 'UNDIRECTED' },
+    ORDERED_BY: { type: 'ORDERED_BY', orientation: 'UNDIRECTED' },
+    DELIVERS: { type: 'DELIVERS', orientation: 'UNDIRECTED' }
+  }
+);
+2.	Run PageRank Centrality
+CALL gds.pageRank.stream('supplyChainGraph')
+YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).Supplier_Name AS Supplier,
+       labels(gds.util.asNode(nodeId)) AS NodeLabels,
+       round(score, 4) AS CentralityScore
+ORDER BY CentralityScore DESC
+LIMIT 10;
+Similarity Algorithms
+1.	Project the Graph into GDS
+CALL gds.graph.project(
+  'supplierProductGraph',
+  ['Supplier','Product'],
+  {
+    SUPPLIES: {
+      type: 'SUPPLIES',
+      orientation: 'UNDIRECTED'
+    }
+  }
+);
+2.	Run Node Similarity (Jaccard)
+CALL gds.graph.project(
+  'supplierProductGraph_v2',
+  ['Supplier','Product'],
+  {
+    SUPPLIES: { type: 'SUPPLIES', orientation: 'UNDIRECTED' }
+  }
+);
+Contract(SupplierID, SUpplier_Name, Address, Email, Contact)
+Employee (EmployeeID, Employee_Name, Location, Role, Type_of_Tech)
+Healthcare_Facility (FacilityID, Facility_Name, Location, Type_of_Facility)
+Inventory (Inventory_ID, Stock_Quantity, Reorder_Level, ProductID, EmployeeID)
+Invoice (InvoiceID, InvoiceDate, Amount, Status, SupplierID, OrderID)
+Logistic_Provider (ProviderID, Provider_Name, Location, Phone_Number, Email, SupplierID)
+Medical_Product (ProductID, Product_Name, Category, Expiration_Date, Unit_Price)
+Payment (Payment_ID, Payment_Date, Payment_Method, Amount)
+Purchase_Order(Order_ID, Order_Date, Status, FacilityID)
+Requisition (RequisitionID, Requisition_Date, Status)
+Return_Order(ReturnID, Reason, Return_Date, ProductID, FacilityID)
+Shipment (ShipmentID, Shipment_Date, Tracking_Number, OrderID, ProviderID)
+Supplier (SupplierID, Supplier_Name, Address, Email, Contact)
+

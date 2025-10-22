@@ -1,0 +1,11 @@
+ReturnID,Reason,Return_Date,ProductID,FacilityID
+1,Expired Product,2025-01-10,1,1
+2,Damaged Packaging,2025-01-11,2,2
+3,Wrong Item Delivered,2025-01-12,3,3
+4,Customer Complaint,2025-01-13,4,4
+5,Quality Issue,2025-01-14,5,5
+6,Overstock,2025-01-15,6,6
+7,Expired Product,2025-01-16,7,7
+8,Damaged Packaging,2025-01-17,8,8
+9,Wrong Item Delivered,2025-01-18,9,9
+10,Customer Complaint,2025-01-19,10,10

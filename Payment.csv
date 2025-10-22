@@ -1,0 +1,21 @@
+Payment_ID,Payment_Date,Payement_Method,Amount
+1,2025-01-05,Credit Card,1200.5
+2,2025-01-10,Cash,500
+3,2025-01-12,Bank Transfer,890.75
+4,2025-01-15,Credit Card,450
+5,2025-01-20,Cheque,120
+6,2025-01-22,Cash,230
+7,2025-01-25,Bank Transfer,910.2
+8,2025-02-01,Credit Card,1500
+9,2025-02-05,Cash,700.5
+10,2025-02-10,Bank Transfer,420
+11,2025-01-12,Bank Transfer,890
+12,2025-01-15,Credit Card,450
+13,2025-01-20,Cheque,120
+14,2025-01-22,Cash,230
+15,2025-01-25,Bank Transfer,910
+16,2025-02-01,Credit Card,1500
+17,2025-02-10,Bank Transfer,420
+18,2025-01-05,Credit Card,1200
+19,2025-01-10,Cash,500
+20,2025-02-05,Cash,700

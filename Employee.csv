@@ -1,0 +1,11 @@
+EmployeeID,Employee_Name,Location,Role,Type_of_Tech
+1,John Smith,Sydney,Pharmacist,Medical
+2,Alice Johnson,Melbourne,Doctor,Surgical
+3,Robert Brown,Brisbane,Nurse,Clinical
+4,Emily Davis,Darwin,Technician,Lab
+5,Michael Wilson,Perth,Surgeon,Surgical
+6,Sophia Taylor,Adelaide,Nurse,Pediatric
+7,Daniel Anderson,Hobart,Pharmacist,Medical
+8,Olivia Thomas,Gold Coast,Technician,Radiology
+9,James Moore,Cairns,Doctor,Cardiology
+10,Emma Martin,Canberra,Nurse,Emergency

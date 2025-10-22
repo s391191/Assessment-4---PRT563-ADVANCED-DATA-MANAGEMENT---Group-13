@@ -1,0 +1,11 @@
+ProductID,Product_Name,Category,Expiration_Date,Unit_Price
+1,Paracetamol 500mg,Medicine,2026-01-01,5
+2,Amoxicillin 250mg,Antibiotic,2025-12-10,12
+3,Ibuprofen 200mg,Painkiller,2026-03-15,8
+4,Vitamin C 1000mg,Supplement,2027-05-01,15
+5,Insulin Pen,Diabetes,2025-11-01,50
+6,Syringe 5ml,Medical Supply,2029-01-01,2
+7,Gauze Pads,Medical Supply,2028-07-01,3
+8,Saline Solution,Medicine,2026-09-01,6
+9,Cough Syrup,Medicine,2025-10-01,10
+10,Antiseptic Cream,First Aid,2027-01-01,7
